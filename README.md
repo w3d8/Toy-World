@@ -31,9 +31,9 @@ Toy World is a simple e-commerce website for selling toys, developed using PHP, 
 
 Create a new database:
 
-CREATE DATABASE toyworld;
+CREATE DATABASE toyworld_db;
 
-Then import the provided database.sql file into your database.
+Then import the provided `the code/toyworld_db.sql` file into your database.
 
 ### Database Tables
 
@@ -46,7 +46,7 @@ Then import the provided database.sql file into your database.
 
 ### 1. Clone the Repository
 
-git clone https://github.com/your-username/toy-world.git
+git clone https://github.com/w3d8/Toy-World.git
 
 ### 2. Move the Project
 
@@ -58,8 +58,8 @@ Copy the project folder to your local server directory:
 ### 3. Import Database
 
 - Open phpMyAdmin
-- Create a database named toyworld
-- Import the database.sql file
+- Create a database named toyworld_db
+- Import `the code/toyworld_db.sql`
 
 ### 4. Start Services
 

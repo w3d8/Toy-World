@@ -15,7 +15,7 @@ if (!isset($_SESSION['cart'])) {
 
 // Handle remove from cart
 if (isset($_POST['remove_item'])) {
-    $product_id = $_POST['product_id'];
+    $product_id = intval($_POST['product_id']);
     if (isset($_SESSION['cart'][$product_id])) {
         unset($_SESSION['cart'][$product_id]);
     }
@@ -23,7 +23,7 @@ if (isset($_POST['remove_item'])) {
 
 // Handle quantity updates
 if (isset($_POST['update_quantity'])) {
-    $product_id = $_POST['product_id'];
+    $product_id = intval($_POST['product_id']);
     $quantity = max(1, intval($_POST['quantity']));
     if (isset($_SESSION['cart'][$product_id])) {
         $_SESSION['cart'][$product_id]['quantity'] = $quantity;
@@ -35,9 +35,12 @@ $cart_items = [];
 $total = 0;
 if (!empty($_SESSION['cart'])) {
     $product_ids = array_keys($_SESSION['cart']);
-    $ids_string = implode(',', array_map('intval', $product_ids));
-    $sql = "SELECT * FROM products WHERE id IN ($ids_string)";
-    $result = $conn->query($sql);
+    $ids = array_map('intval', $product_ids);
+    $placeholders = implode(',', array_fill(0, count($ids), '?'));
+    $stmt = $conn->prepare("SELECT * FROM products WHERE id IN ($placeholders)");
+    $stmt->bind_param(str_repeat('i', count($ids)), ...$ids);
+    $stmt->execute();
+    $result = $stmt->get_result();
     
     if ($result && $result->num_rows > 0) {
         while ($row = $result->fetch_assoc()) {
