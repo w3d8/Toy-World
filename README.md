@@ -18,7 +18,8 @@ Toy World is a simple e-commerce website for selling toys, developed using PHP, 
 - 💳 Checkout Process
 - 👤 User Profile Page
 - 📞 Customer Support
-- 📱 Fully Responsive Design with Bootstrap
+- 🌙 Light and dark mode
+- 📱 Fully responsive design for phones, tablets and desktop
 
 ---
 
@@ -82,30 +83,20 @@ http://localhost/Toy-World/the%20code/login.php
 
 ---
 
-## 📸 Some of the Screenshots:
+## 📸 Screenshots
 
+### Home page
+![Home page](screenshots/home.jpg)
 
-### Login page 
-![Login page ](screenshots/photo_3_2026-11-13_23-43-28.jpg)
+### Shop and cart
+![Shop page with the cart open](screenshots/shop_cart.jpg)
 
-### Sign up page 
-![Sign up page ](screenshots/photo_4_2026-11-13_23-43-28.jpg)
+### Sign up
+![Sign up page](screenshots/signup.jpg)
 
-### Home Page
-![Home Page](screenshots/photo_1_2026-11-13_23-43-28.jpg)
-
-### Contact us or Support customer page 
-![Contact us or Support customer page ](screenshots/photo_2_2026-11-13_23-43-28.jpg)
-
-### Customer profile page
-![Customer profile page](screenshots/photo_5_2026-11-13_23-43-28.jpg)
-
-### Customer profile Recent order page
-![Customer profile recent order page](screenshots/photo_6_2026-11-13_23-43-28.jpg)
-
-### Customer profile Payment method
-![ Customer profile Payment method](screenshots/photo_7_2026-11-13_23-43-28.jpg)
----
+### Dark mode
+![Home page in dark mode](screenshots/home_dark.jpg)
+![Profile page with orders in dark mode](screenshots/profile_dark.jpg)
 
 ## 📄 License
 

@@ -63,16 +63,3 @@ const Auth = {
     return true;
   }
 };
-
-// Show "Login" or "Logout" in the navigation bar.
-document.addEventListener('DOMContentLoaded', () => {
-  const link = document.getElementById('authLink');
-  if (!link) return;
-  if (Auth.current()) {
-    link.textContent = 'Logout 🔑';
-    link.href = 'logout.html';
-  } else {
-    link.textContent = 'Login 🔑';
-    link.href = 'logIn.html';
-  }
-});

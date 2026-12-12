@@ -1,229 +1,189 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Profile - Toy World</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | Toy World</title>
+  <link rel="icon" href="images/Toy World Logo.webp">
+  <link rel="stylesheet" href="style.css">
   <script src="auth.js"></script>
+  <script src="script.js"></script>
+  <script src="layout.js"></script>
 </head>
-<body>
+<body data-page="profile">
+  <main class="container page">
+    <div class="mid">
+      <h1 class="page-title">My Profile</h1>
+      <p class="page-sub">Manage your details, orders and payment methods.</p>
+      <div class="panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="info">My Info</button>
+          <button class="tab" data-tab="orders">My Orders</button>
+          <button class="tab" data-tab="payment">Payment</button>
+        </div>
 
-  <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
-    <div class="container">
-      <a class="navbar-brand" href="home.html">
-        <img src="images/Toy World Logo.webp" alt="Toy World logo" style="max-height: 50px;">
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNavbar">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="home.html">Home 🏠</a></li>
-          <li class="nav-item"><a class="nav-link active" href="profile.html">Profile 👤</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html">Menu 🎮</a></li>
-          <li class="nav-item"><a class="nav-link" href="faq.html">FAQ 🔍</a></li>
-          <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us 📞</a></li>
-          <li class="nav-item"><a class="nav-link" id="authLink" href="logout.html">Logout 🔑</a></li>
-        </ul>
+        <div id="info-tab" class="tab-content active">
+          <img id="profilePic" class="avatar" src="images/Toy World Logo.webp" alt="Profile picture">
+          <label class="upload">📸 Change profile picture<input type="file" id="uploadInput" accept="image/*"></label>
+          <label for="profileName">Name</label>
+          <input type="text" id="profileName" class="input">
+          <label for="profileEmail">Email</label>
+          <input type="email" id="profileEmail" class="input" readonly>
+          <label for="profilePhone">Phone</label>
+          <input type="tel" id="profilePhone" class="input">
+          <div class="stat"><span>💰 Wallet balance</span><span id="walletAmount">0 SAR</span></div>
+          <button class="btn btn-primary btn-block" onclick="saveProfile()">Save changes</button>
+        </div>
+
+        <div id="orders-tab" class="tab-content">
+          <div id="ordersList"></div>
+          <button class="btn btn-ghost btn-block" id="viewAllBtn" onclick="viewAllOrders()">View all orders</button>
+        </div>
+
+        <div id="payment-tab" class="tab-content">
+          <div id="cardsList"></div>
+          <button class="btn btn-ghost btn-block" onclick="openModal(true)">+ Add new payment method</button>
+          <div class="stat"><span>💰 Wallet balance</span><span id="walletAmount2">0 SAR</span></div>
+          <button class="btn btn-accent btn-block" onclick="addFunds()">Add funds</button>
+        </div>
+
+        <button class="btn btn-danger btn-block" style="margin-top:16px" onclick="logout()">Logout 🔑</button>
       </div>
     </div>
-  </nav>
+  </main>
 
-<header class="text-white text-center py-4">
-  <h1>Customer Profile 🎮</h1>
-</header>
-
-<section class="profile-container container shadow">
-  <!-- Tabs -->
-  <div class="profile-tabs">
-    <div class="profile-tab active" data-tab="info">MY INFO</div>
-    <div class="profile-tab" data-tab="orders">MY ORDERS</div>
-    <div class="profile-tab" data-tab="payment">PAYMENT</div>
-  </div>
-
-  <!-- Info Tab -->
-  <div id="info-tab" class="tab-content active">
-    <label for="uploadInput" class="upload-label">📸 Change Profile Picture</label>
-    <input type="file" id="uploadInput" accept="image/*" />
-    <br />
-    <img id="profilePic" src="images/Toy World Logo.webp" alt="Profile Picture" class="profile-img" />
-    <h2><input type="text" id="profileName" class="form-control text-center" value="" placeholder="Your name" /></h2>
-    <p><strong>Email:</strong> <input type="email" id="profileEmail" class="form-control text-center" value="" readonly /></p>
-    <p><strong>Phone:</strong> <input type="tel" id="profilePhone" class="form-control text-center" value="" placeholder="Phone number" /></p>
-    <p class="wallet-balance">💰 Wallet Balance: <span id="walletAmount">0.00</span> SAR</p>
-    <button class="btn btn-success w-100" onclick="saveProfile()">Save Changes</button>
-  </div>
-
-  <!-- Orders Tab -->
-  <div id="orders-tab" class="tab-content">
-    <h3>My Recent Orders</h3>
-    <div class="orders-list" id="ordersList"></div>
-    <button class="btn btn-custom mt-3 w-100" id="viewAllBtn" onclick="viewAllOrders()">View All Orders</button>
-  </div>
-
-  <!-- Payment Tab -->
-  <div id="payment-tab" class="tab-content">
-    <h3>Payment Methods</h3>
-    <div id="cardsList"></div>
-    <button class="btn btn-custom mt-3 w-100" data-bs-toggle="modal" data-bs-target="#addCardModal">+ Add New Payment Method</button>
-    <h3 class="mt-4">Wallet Balance</h3>
-    <p class="wallet-balance"><span id="walletAmount2">0.00</span> SAR</p>
-    <button class="btn btn-custom w-100" onclick="addFunds()">Add Funds</button>
-  </div>
-
-  <button class="btn btn-danger mt-3 w-100" onclick="logout()">Logout 🔑</button>
-</section>
-
-<!-- Modal -->
-<div class="modal fade" id="addCardModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header"><h5 class="modal-title">Add New Card</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
-      <div class="modal-body">
-        <form>
-          <input type="text" id="cardNumber" class="form-control mb-3" placeholder="Card Number" inputmode="numeric" maxlength="19" />
-          <div class="row">
-            <div class="col"><input type="text" id="cardExpiry" class="form-control mb-3" placeholder="MM/YY" maxlength="5" /></div>
-            <div class="col"><input type="password" class="form-control mb-3" placeholder="CVV" maxlength="4" /></div>
-          </div>
-          <input type="text" id="cardName" class="form-control" placeholder="Cardholder Name" />
-          <p class="small text-muted mt-2 mb-0">Demo only: just the last 4 digits and expiry date are saved, in this browser.</p>
-        </form>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveCard()">Save Card</button>
-      </div>
+  <div class="modal" id="addCardModal" onclick="if (event.target === this) openModal(false)">
+    <div class="panel">
+      <h2 style="margin-top:0">Add new card</h2>
+      <form id="cardForm">
+        <label for="cardNumber">Card number</label>
+        <input type="text" id="cardNumber" class="input" inputmode="numeric" maxlength="19" required>
+        <label for="cardExpiry">Expiry (MM/YY)</label>
+        <input type="text" id="cardExpiry" class="input" maxlength="5" required>
+        <label for="cardName">Cardholder name</label>
+        <input type="text" id="cardName" class="input">
+        <p class="hint">Demo only: just the last 4 digits and expiry date are saved, in this browser.</p>
+        <div style="display:flex;gap:10px">
+          <button type="button" class="btn btn-ghost" style="flex:1" onclick="openModal(false)">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="flex:1">Save card</button>
+        </div>
+      </form>
     </div>
   </div>
-</div>
 
-<script>
-if (Auth.requireLogin()) {
-  const user = Auth.current();
-  let showAll = false;
+  <script>
+  if (Auth.requireLogin()) {
+    const user = Auth.current();
+    let showAll = false;
 
-  // Tab switching
-  document.querySelectorAll('.profile-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab, .tab-content').forEach(el => el.classList.remove('active'));
       tab.classList.add('active');
-      document.getElementById(`${tab.dataset.tab}-tab`).classList.add('active');
-    });
-  });
+      document.getElementById(tab.dataset.tab + '-tab').classList.add('active');
+    }));
 
-  // Fill in the profile
-  document.getElementById('profileName').value = user.username || '';
-  document.getElementById('profileEmail').value = user.email;
-  document.getElementById('profilePhone').value = user.phone || '';
-  if (user.picture) document.getElementById('profilePic').src = user.picture;
-  showWallet();
-  renderOrders();
-  renderCards();
-
-  window.saveProfile = function () {
-    Auth.update({
-      username: document.getElementById('profileName').value.trim(),
-      phone: document.getElementById('profilePhone').value.trim()
-    });
-    alert('Profile updated successfully!');
-  };
-
-  window.addFunds = function () {
-    const amount = parseFloat(prompt('Enter amount to add (SAR):'));
-    if (!amount || amount <= 0) { alert('Please enter a valid amount.'); return; }
-    Auth.update({ wallet: (Auth.current().wallet || 0) + amount });
+    document.getElementById('profileName').value = user.username || '';
+    document.getElementById('profileEmail').value = user.email;
+    document.getElementById('profilePhone').value = user.phone || '';
+    if (user.picture) document.getElementById('profilePic').src = user.picture;
     showWallet();
-    alert('Funds added successfully!');
-  };
-
-  window.viewAllOrders = function () { showAll = !showAll; renderOrders(); };
-
-  window.saveCard = function () {
-    const number = document.getElementById('cardNumber').value.replace(/\D/g, '');
-    const expiry = document.getElementById('cardExpiry').value.trim();
-    const name = document.getElementById('cardName').value.trim();
-    if (number.length < 12 || !/^\d{2}\/\d{2}$/.test(expiry)) {
-      alert('Please enter a valid card number and expiry date (MM/YY).');
-      return;
-    }
-    const brand = number[0] === '4' ? 'Visa' : number[0] === '5' ? 'Mastercard' : 'Card';
-    const cards = Auth.current().cards || [];
-    cards.push({ brand, last4: number.slice(-4), expiry, name });
-    Auth.update({ cards });
-    document.querySelector('#addCardModal form').reset();
-    bootstrap.Modal.getInstance(document.getElementById('addCardModal')).hide();
+    renderOrders();
     renderCards();
-  };
 
-  window.removePaymentMethod = function (index) {
-    const cards = Auth.current().cards || [];
-    cards.splice(index, 1);
-    Auth.update({ cards });
-    renderCards();
-  };
-
-  window.logout = function () {
-    Auth.logout();
-    window.location.href = 'logIn.html';
-  };
-
-  // Profile picture upload
-  document.getElementById('uploadInput').addEventListener('change', function (event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      document.getElementById('profilePic').src = e.target.result;
-      try { Auth.update({ picture: e.target.result }); } catch (err) { alert('This picture is too large to save. Try a smaller one.'); }
+    window.saveProfile = function () {
+      Auth.update({
+        username: document.getElementById('profileName').value.trim(),
+        phone: document.getElementById('profilePhone').value.trim()
+      });
+      showToast('Profile updated ✅');
     };
-    reader.readAsDataURL(file);
-  });
 
-  function showWallet() {
-    const amount = (Auth.current().wallet || 0).toFixed(2);
-    document.getElementById('walletAmount').textContent = amount;
-    document.getElementById('walletAmount2').textContent = amount;
-  }
+    window.addFunds = function () {
+      const amount = parseFloat(prompt('Enter amount to add (SAR):'));
+      if (!amount || amount <= 0) { showToast('Please enter a valid amount.'); return; }
+      Auth.update({ wallet: (Auth.current().wallet || 0) + amount });
+      showWallet();
+      showToast('Funds added successfully 💰');
+    };
 
-  function renderOrders() {
-    const orders = Auth.current().orders || [];
-    const list = document.getElementById('ordersList');
-    const btn = document.getElementById('viewAllBtn');
-    if (orders.length === 0) {
-      list.innerHTML = '<p class="empty-note text-center">No orders yet. Visit the <a href="index.html" class="text-warning">Menu</a> to shop!</p>';
-      btn.style.display = 'none';
-      return;
+    window.viewAllOrders = function () { showAll = !showAll; renderOrders(); };
+    window.openModal = function (open) { document.getElementById('addCardModal').classList.toggle('open', open); };
+
+    document.getElementById('cardForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const number = document.getElementById('cardNumber').value.replace(/\D/g, '');
+      const expiry = document.getElementById('cardExpiry').value.trim();
+      if (number.length < 12 || !/^\d{2}\/\d{2}$/.test(expiry)) {
+        showToast('Please enter a valid card number and expiry date (MM/YY).');
+        return;
+      }
+      const brand = number[0] === '4' ? 'Visa' : number[0] === '5' ? 'Mastercard' : 'Card';
+      const cards = Auth.current().cards || [];
+      cards.push({ brand, last4: number.slice(-4), expiry });
+      Auth.update({ cards });
+      e.target.reset();
+      openModal(false);
+      renderCards();
+      showToast('Card added 💳');
+    });
+
+    window.removePaymentMethod = function (index) {
+      const cards = Auth.current().cards || [];
+      cards.splice(index, 1);
+      Auth.update({ cards });
+      renderCards();
+    };
+
+    window.logout = function () { Auth.logout(); location.href = 'logIn.html'; };
+
+    document.getElementById('uploadInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        document.getElementById('profilePic').src = ev.target.result;
+        try { Auth.update({ picture: ev.target.result }); } catch (err) { showToast('This picture is too large to save. Try a smaller one.'); }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function showWallet() {
+      const amount = formatPrice(Auth.current().wallet || 0);
+      document.getElementById('walletAmount').textContent = amount;
+      document.getElementById('walletAmount2').textContent = amount;
     }
-    const shown = showAll ? orders : orders.slice(0, 3);
-    list.innerHTML = shown.map(o => `
-      <div class="order-item">
-        <strong>🎁 ${o.items.map(i => i.name + (i.quantity > 1 ? ' ×' + i.quantity : '')).join(', ')}</strong>
-        <span>${o.total.toFixed(2)} SAR</span><br/>
-        <small>Order #${o.number} · ${new Date(o.date).toLocaleDateString()} · ${o.status}</small>
-      </div>`).join('');
-    btn.style.display = orders.length > 3 ? 'block' : 'none';
-    btn.textContent = showAll ? 'Show Recent Orders' : `View All Orders (${orders.length})`;
-  }
 
-  function renderCards() {
-    const cards = Auth.current().cards || [];
-    const list = document.getElementById('cardsList');
-    list.innerHTML = cards.length === 0
-      ? '<p class="empty-note">No saved payment methods yet.</p>'
-      : cards.map((c, i) => `
-        <div class="payment-method">
-          <strong>💳 ${c.brand} ending in ${c.last4}</strong>
-          <p>Expires ${c.expiry}</p>
-          <button class="btn btn-sm btn-danger" onclick="removePaymentMethod(${i})">Remove</button>
+    function renderOrders() {
+      const orders = Auth.current().orders || [];
+      const list = document.getElementById('ordersList');
+      const btn = document.getElementById('viewAllBtn');
+      if (orders.length === 0) {
+        list.innerHTML = '<p class="empty">No orders yet. <a href="index.html" class="price">Start shopping →</a></p>';
+        btn.style.display = 'none';
+        return;
+      }
+      const shown = showAll ? orders : orders.slice(0, 3);
+      list.innerHTML = shown.map(o => `
+        <div class="list-item">
+          <div><strong>🎁 ${o.items.map(i => i.name + (i.quantity > 1 ? ' ×' + i.quantity : '')).join(', ')}</strong>
+          <small>Order #${o.number} · ${new Date(o.date).toLocaleDateString()} · ${o.status}</small></div>
+          <span class="price">${formatPrice(o.total)}</span>
         </div>`).join('');
-  }
-}
-</script>
+      btn.style.display = orders.length > 3 ? 'block' : 'none';
+      btn.textContent = showAll ? 'Show recent orders' : `View all orders (${orders.length})`;
+    }
 
+    function renderCards() {
+      const cards = Auth.current().cards || [];
+      document.getElementById('cardsList').innerHTML = cards.length === 0
+        ? '<p class="empty">No saved payment methods yet.</p>'
+        : cards.map((c, i) => `
+          <div class="list-item">
+            <div><strong>💳 ${c.brand} ending in ${c.last4}</strong><small>Expires ${c.expiry}</small></div>
+            <button class="btn btn-danger btn-sm" onclick="removePaymentMethod(${i})">Remove</button>
+          </div>`).join('');
+    }
+  }
+  </script>
 </body>
 </html>
