@@ -2,6 +2,11 @@
 
 Toy World is a simple e-commerce website for selling toys, developed using PHP, MySQL, HTML, CSS, and Bootstrap. The platform allows users to browse products, manage their shopping cart, complete purchases, and contact customer support.
 
+## 👀 How to view it
+- **Quick look:** scroll down to the screenshots.
+- **Run it yourself:** it needs PHP and MySQL. With [XAMPP](https://www.apachefriends.org/) installed, follow the Installation steps below (about 5 minutes).
+
+
 ---
 
 ## ✨ Features
