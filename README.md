@@ -106,12 +106,6 @@ http://localhost/Toy-World/the%20code/login.php
 ![ Customer profile Payment method](screenshots/photo_7_2026-11-13_23-43-28.jpg)
 ---
 
-## 👩‍💻 Author
-
-Waad Alhamoud · [LinkedIn](https://www.linkedin.com/in/waad-alhamoud8/)
-
----
-
 ## 📄 License
 
 This project is created for educational and learning purposes.
