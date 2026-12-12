@@ -1,124 +1,162 @@
-// تحسينات على دالة addToCart
+// ======================== Products ========================
+const products = {
+  digital: [
+    { id: 'd1', name: 'Kids Instant Print Camera', price: 149, image: 'images/1.jpg', description: 'Take photos and print them instantly on thermal paper.' },
+    { id: 'd2', name: 'PlayStation 5 Console', price: 1999, image: 'images/2.jpg', description: 'Next-generation gaming console with a wireless controller.' }
+  ],
+  kid: [
+    { id: 'k1', name: 'Wooden Shapes & Blocks Set', price: 89, image: 'images/3.jpg', description: 'Colorful wooden pieces that build shapes, colors and counting skills.' },
+    { id: 'k2', name: 'Construction Trucks Set', price: 129, image: 'images/4.jpg', description: 'Six die-cast construction vehicles for imaginative play.' }
+  ],
+  motion: [
+    { id: 'm1', name: 'Tennis Racket Set', price: 199, image: 'images/5.jpg', description: 'Two rackets and three balls for outdoor fun.' },
+    { id: 'm2', name: 'Basketball Hoop', price: 249, image: 'images/6.jpg', description: 'Adjustable hoop with a ball, for indoor and outdoor play.' }
+  ]
+};
+
+const categoryNames = { digital: 'Digital Toys', kid: 'Kid Toys', motion: 'Motion Toys' };
+
+// ======================== Cart ========================
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('cart')) || []; } catch (e) { cart = []; }
+let totalPrice = cartTotal();
+
+function cartTotal() {
+  return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+}
+
+function saveCart() {
+  totalPrice = cartTotal();
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateCart();
+}
+
+function showProducts(category) {
+  const container = document.getElementById('products');
+  container.innerHTML = '';
+  document.querySelectorAll('.category-buttons button').forEach(b =>
+    b.classList.toggle('selected', b.dataset.category === category));
+
+  products[category].forEach((product, index) => {
+    const card = document.createElement('div');
+    card.className = 'product';
+    card.innerHTML = `
+      <img src="${product.image}" alt="${product.name}">
+      <h5 class="mt-2">${product.name}</h5>
+      <p class="small">${product.description}</p>
+      <p class="fw-bold">${product.price} SAR</p>
+      <button class="btn btn-custom w-100" onclick="addToCart('${category}', ${index})">Add to Cart 🛒</button>
+    `;
+    container.appendChild(card);
+  });
+}
+
 function addToCart(category, index) {
   const product = products[category][index];
-  
-  // التحقق مما إذا كان المنتج موجودًا بالفعل في السلة
-  const existingItem = cart.find(item => item.name === product.name);
-  
-  if (existingItem) {
-    existingItem.quantity = (existingItem.quantity || 1) + 1;
-  } else {
-    product.quantity = 1;
-    cart.push(product);
-  }
-  
-  // إعادة حساب السعر الإجمالي
-  totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  
-  // حفظ في localStorage
-  localStorage.setItem('cart', JSON.stringify(cart));
-  localStorage.setItem('totalPrice', totalPrice);
-  
-  updateCart();
-  
-  // إظهار إشعار مؤقت
-  showNotification(`${product.name} تمت إضافته إلى السلة`);
+  const existing = cart.find(item => item.id === product.id);
+  if (existing) existing.quantity += 1;
+  else cart.push({ id: product.id, name: product.name, price: product.price, quantity: 1 });
+  saveCart();
+  showNotification(`${product.name} added to your cart`);
 }
 
-// دالة جديدة لإظهار الإشعارات
-function showNotification(message) {
-  const notification = document.createElement('div');
-  notification.className = 'notification';
-  notification.textContent = message;
-  document.body.appendChild(notification);
-  
-  setTimeout(() => {
-    notification.classList.add('fade-out');
-    setTimeout(() => notification.remove(), 500);
-  }, 2000);
-}
-
-// تحسين دالة updateCart
-function updateCart() {
-  const cartItems = document.getElementById("cart-items");
-  cartItems.innerHTML = "";
-  
-  if (cart.length === 0) {
-    cartItems.innerHTML = "<li>السلة فارغة</li>";
-    document.getElementById("total-price").textContent = "0";
-  } else {
-    cart.forEach((item, index) => {
-      const li = document.createElement("li");
-      li.className = "cart-item";
-      li.innerHTML = `
-        <div class="cart-item-info">
-          <span>${item.name}</span>
-          <span>${item.price} SAR × ${item.quantity}</span>
-        </div>
-        <div class="cart-item-actions">
-          <button onclick="changeQuantity(${index}, -1)">-</button>
-          <span>${item.quantity}</span>
-          <button onclick="changeQuantity(${index}, 1)">+</button>
-          <button onclick="removeFromCart(${index})">🗑️</button>
-        </div>
-      `;
-      cartItems.appendChild(li);
-    });
-    
-    document.getElementById("total-price").textContent = totalPrice;
-  }
-  
-  document.getElementById("cart-count").textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
-}
-
-// دوال جديدة لإدارة الكميات
 function changeQuantity(index, change) {
-  const item = cart[index];
-  item.quantity += change;
-  
-  if (item.quantity <= 0) {
-    cart.splice(index, 1);
-  }
-  
-  totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  
-  localStorage.setItem('cart', JSON.stringify(cart));
-  localStorage.setItem('totalPrice', totalPrice);
-  updateCart();
+  cart[index].quantity += change;
+  if (cart[index].quantity <= 0) cart.splice(index, 1);
+  saveCart();
 }
 
 function removeFromCart(index) {
   cart.splice(index, 1);
-  totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  
-  localStorage.setItem('cart', JSON.stringify(cart));
-  localStorage.setItem('totalPrice', totalPrice);
-  updateCart();
+  saveCart();
 }
 
-// دالة للدفع
+function updateCart() {
+  const list = document.getElementById('cart-items');
+  if (!list) return;
+  list.innerHTML = '';
+
+  if (cart.length === 0) {
+    list.innerHTML = '<li class="text-muted">Your cart is empty</li>';
+  } else {
+    cart.forEach((item, index) => {
+      const li = document.createElement('li');
+      li.className = 'cart-item';
+      li.innerHTML = `
+        <div class="cart-item-info">
+          <strong>${item.name}</strong>
+          <span>${item.price} SAR × ${item.quantity}</span>
+        </div>
+        <div class="cart-item-actions">
+          <button onclick="changeQuantity(${index}, -1)" aria-label="Decrease">−</button>
+          <span>${item.quantity}</span>
+          <button onclick="changeQuantity(${index}, 1)" aria-label="Increase">+</button>
+          <button onclick="removeFromCart(${index})" aria-label="Remove">🗑️</button>
+        </div>
+      `;
+      list.appendChild(li);
+    });
+  }
+
+  document.getElementById('total-price').textContent = totalPrice.toFixed(2);
+  document.getElementById('cart-count').textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+}
+
+function toggleCart() {
+  document.getElementById('cart-sidebar').classList.toggle('open');
+}
+
+// ======================== Checkout ========================
 function checkout() {
   if (cart.length === 0) {
-    showNotification("السلة فارغة، أضف منتجات أولاً");
+    showNotification('Your cart is empty. Add some toys first!');
     return;
   }
-  
-  if (confirm(`هل تريد إتمام الشراء بقيمة ${totalPrice} SAR؟`)) {
-    cart = [];
-    totalPrice = 0;
-    localStorage.removeItem('cart');
-    localStorage.removeItem('totalPrice');
-    updateCart();
-    showNotification("تم إتمام الطلب بنجاح!");
+  const user = Auth.current();
+  if (!user) {
+    showNotification('Please log in to complete your order');
+    setTimeout(() => { location.href = 'logIn.html?next=index.html'; }, 1200);
+    return;
   }
+  if (!confirm(`Place your order for ${totalPrice.toFixed(2)} SAR?`)) return;
+
+  const order = {
+    number: 'TW' + Date.now().toString().slice(-6),
+    date: new Date().toISOString(),
+    items: cart.map(i => ({ name: i.name, quantity: i.quantity, price: i.price })),
+    total: totalPrice,
+    status: 'Processing'
+  };
+  Auth.update({ orders: [order, ...(user.orders || [])] });
+
+  cart = [];
+  saveCart();
+  toggleCart();
+  showNotification(`Order #${order.number} placed successfully! 🎉`);
 }
 
-// إضافة زر الدفع إلى السلة
-document.addEventListener('DOMContentLoaded', function() {
-  const cartSidebar = document.getElementById('cart-sidebar');
-  const checkoutBtn = document.createElement('button');
-  checkoutBtn.className = 'btn btn-success w-100 mt-3';
-  checkoutBtn.textContent = 'إتمام الشراء';
-  checkoutBtn.onclick = checkout;
-  cartSidebar.appendChild(checkoutBtn);
+// ======================== Notifications ========================
+function showNotification(message) {
+  const note = document.createElement('div');
+  note.className = 'notification';
+  note.textContent = message;
+  document.body.appendChild(note);
+  setTimeout(() => {
+    note.classList.add('fade-out');
+    setTimeout(() => note.remove(), 500);
+  }, 2200);
+}
+
+// ======================== Start ========================
+document.addEventListener('DOMContentLoaded', () => {
+  const sidebar = document.getElementById('cart-sidebar');
+  if (sidebar) {
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-success w-100 mt-3';
+    btn.textContent = 'Checkout';
+    btn.onclick = checkout;
+    sidebar.appendChild(btn);
+  }
+  if (document.getElementById('products')) showProducts('digital');
+  updateCart();
 });
