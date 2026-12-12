@@ -14,7 +14,7 @@ Toy World is a simple e-commerce website for selling toys, developed using PHP, 
 - 🏠 User-friendly Home Page
 - 🧸 Browse available toys and products
 - 🛒 Shopping Cart Management
-- 💳 Secure Checkout Process
+- 💳 Checkout Process
 - 👤 User Profile Page
 - 📞 Customer Support
 - 📱 Fully Responsive Design with Bootstrap
@@ -24,7 +24,7 @@ Toy World is a simple e-commerce website for selling toys, developed using PHP, 
 ## 🛠 Technologies Used
 
 - PHP
-- js
+- JavaScript
 - MySQL
 - HTML5
 - CSS3
@@ -43,15 +43,15 @@ Then import the provided `the code/toyworld_db.sql` file into your database.
 ### Database Tables
 
 - users
-- orders
+- products
 
 ---
 
 ## 🚀 Installation
 
-### 1. Clone the Repository
+### 1. Download the Project
 
-git clone https://github.com/w3d8/Toy-World.git
+Click **Code → Download ZIP** on this page and extract it.
 
 ### 2. Move the Project
 
@@ -77,7 +77,7 @@ Run:
 
 Visit:
 
-http://localhost/toy-world
+http://localhost/Toy-World/the%20code/login.php
 
 ---
 
@@ -106,15 +106,9 @@ http://localhost/toy-world
 ![ Customer profile Payment method](screenshots/photo_7_2026-11-13_23-43-28.jpg)
 ---
 
-## 📞 Contact
+## 👩‍💻 Author
 
-If you have any questions or need support:
-
-📧 Email: support@toyworld.com
-
-📱 Phone: +9665569865876
-
-💬 WhatsApp: +9665569865876
+Waad Alhamoud · [LinkedIn](https://www.linkedin.com/in/waad-alhamoud8/)
 
 ---
 
